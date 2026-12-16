@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testes, demo e gráfico
+        run: |
+          chmod +x bin/ara741
+          ./bin/ara741 --version
+          node --test tests/*.test.ts
+          ./bin/ara741 demo
+          ./bin/ara741 grafico > /tmp/ara741-grafico.svg
+          diff assets/grafico.svg /tmp/ara741-grafico.svg
+          ./bin/ara741 auditar exemplo/app-vulneravel.js || test $? -eq 2
